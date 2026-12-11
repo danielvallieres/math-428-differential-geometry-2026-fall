@@ -1,0 +1,243 @@
+\documentclass[reqno]{amsart} 
+\usepackage{amssymb,latexsym,amsmath,amscd,graphicx,setspace,amsthm,verbatim,tikz-cd,xcolor}
+\usepackage[margin = 3 cm]{geometry}
+
+
+\theoremstyle{plain}
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{question}{Question}
+\newtheorem{problem}{Problem}
+      
+\newtheorem*{theorem}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newenvironment{solution}{\paragraph{\emph{Solution}.}}{\hfill$\square$}
+
+
+\newenvironment{solution1}{\paragraph{\emph{Solution $1$}.}}{\hfill$\square$}
+\newenvironment{solution2}{\paragraph{\emph{Solution $2$}.}}{\hfill$\square$}
+\newenvironment{solution3}{\paragraph{\emph{Solution $3$}.}}{\hfill$\square$}
+
+\begin{document} 
+
+\title[Homework 11]{Homework 11}
+
+\date{\today} 
+\maketitle 
+
+
+\begin{problem}
+For each of the following $k$-forms, calculate its exterior derivative.
+\begin{enumerate}
+\item $\omega = x^{2}y \,dx + xy^{2} \, dy \in \Omega^{1}(\mathbb{R}^{2})$.
+\item $\omega = yz\, dx + xz \, dy + xy\, dz \in \Omega^{1}(\mathbb{R}^{3})$.
+\item $\omega = x^{2}y \, dy \wedge dz + y^{2}z \, dz \wedge dx + z^{2}x \, dx \wedge dy \in \Omega^{2}(\mathbb{R}^{3})$.
+\item $\omega = xz \, dx \wedge dy + yw \, dz \wedge dw \in \Omega^{2}(\mathbb{R}^{4})$.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+\begin{problem}
+In class, we showed the important property $d^{2}=0$ meaning $d(d\omega) = 0$ for all $k$-forms $\omega$.  Check that this identity is indeed true for the four forms of Problem $1$.
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+Let $U$ be an open set in $\mathbb{R}^{n}$.  Recall from Calculus III that a smooth vector field $F$ on $U$ is called \textbf{conservative} if there exists a smooth function $f \in \mathcal{C}^{\infty}(U)$ such that 
+$$F = \nabla f.$$  
+And also that if $F$ is a vector field on an open set in $\mathbb{R}^{3}$, then $F$ is called \textbf{irrotational} if 
+$$\mathrm{curl}(F) = 0.$$  
+For the next problem, we need the following definition:
+\begin{definition}
+Let $U$ be an open set in $\mathbb{R}^{n}$.  
+\begin{enumerate}
+\item A $k$-form $\omega \in \Omega^{k}(U)$ ($k \ge 1$) is called \textbf{exact} if there exists $\tau \in \Omega^{k-1}(U)$ such that
+$$\omega = d \tau. $$
+\item A $k$-form $\omega \in \Omega^{k}(U)$ is called \textbf{closed} if $d \omega = 0$.
+\end{enumerate}
+\end{definition}
+
+\begin{problem}
+Explain why an exact form is always a closed form.
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+\begin{problem}
+Consider the $0$-form $\omega = xyz \in \Omega^{0}(\mathbb{R}^{3})$.
+\begin{enumerate}
+\item Calculate $d \omega$.
+\item Tell me for each of the four $k$-forms of Problem 1 which ones are exact and which ones are closed.
+\end{enumerate}
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+\begin{problem}
+Consider the $1$-form
+$$\omega = \frac{-y}{x^{2} + y^{2}} \, dx + \frac{x}{x^{2} + y^{2}}\, dy \in \Omega^{1}(\mathbb{R}^{2} \smallsetminus \{(0,0) \}).$$
+Is it closed?
+\end{problem}
+
+For an open set $U \subseteq \mathbb{R}^{3}$, recall the commutative diagram:
+\begin{equation} \label{calc_3}
+\begin{tikzcd}
+\Omega^{0}(U) \arrow[r,"d"] \arrow[d,"\Phi_{0}"]&\Omega^{1}(U) \arrow[r, "d"] \arrow[d,"\Phi_{1}"]& \Omega^{2}(U) \arrow[r,"d"] \arrow[d,"\Phi_{2}"]&\Omega^{3}(U) \arrow[d,"\Phi_{3}"]\\
+\mathcal{C}^{\infty}(U) \arrow[r, "\nabla"] &\mathfrak{X}(U) \arrow[r, "{\rm curl}"]&\mathfrak{X}(U) \arrow[r, "{\rm div}"] & \mathcal{C}^{\infty}(U)
+\end{tikzcd}
+\end{equation}
+In class, we showed that the left square commutes, and in the document that I shared with you during the last class, it is shown that the right square commutes.
+
+
+
+\begin{problem}
+Now, show that the middle square commutes, that is show that for any one form $\omega \in \Omega^{1}(U)$, where $U$ is an open set in $\mathbb{R}^{3}$, one has
+$$\mathrm{curl} \circ \Phi_{1}(\omega) = \Phi_{2}\circ d(\omega). $$
+
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+\noindent\rule{\linewidth}{0.4pt}
+
+\begin{problem}
+Recall the two stereographic projections for the circle $S^{1}$.  One is given by $\varphi_{N}:\mathbb{R} \rightarrow V_{N} \cap S^{1}$, where
+$$t \mapsto \varphi_{N}(t) = \left(\frac{2t}{t^{2} + 1},\frac{t^{2}-1}{t^{2}+1} \right), $$
+and the other \textbf{orientation-compatible} local parametrization $\tilde{\varphi}_{S}:\mathbb{R} \rightarrow V_{S} \cap S^{1}$ is given by
+$$t \mapsto \tilde{\varphi}_{S}(t) = \left(\frac{-2t}{t^{2} + 1},\frac{1-t^{2}}{t^{2}+1} \right). $$
+Calculate the \textbf{pull-backs} $\varphi_{N}^{*}(\omega), \tilde{\varphi}_{S}^{*}(\omega) \in \Omega^{1}(\mathbb{R})$, where 
+$$\omega = \frac{-y}{x^{2} + y^{2}} \, dx + \frac{x}{x^{2} + y^{2}}\, dy \in \Omega^{1}(\mathbb{R}^{2} \smallsetminus \{(0,0) \})$$
+is the $1$-form from Problem 5.
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+In class, we pointed out without proof that the pull-back satisfies
+$$F^{*}(d\omega) = dF^{*}(\omega). $$
+The following problem will ask you to check this identity in one particular case.
+
+\begin{problem}
+Consider the local parametrization of the top half of the sphere given by $\varphi:\{(u,v) \in \mathbb{R}^{2}: u^{2} + v^{2} < 1 \} \rightarrow \mathbb{R}^{3}$ given by
+$$(u,v) \mapsto \varphi(u,v) = (u,v,\sqrt{1 - u^{2} - v^{2}}), $$
+and consider the $1$-form
+$$\omega = - y \, dx + (x + z^{2})\, dy  \in \Omega^{1}(\mathbb{R}^{3}). $$
+\begin{enumerate}
+\item Calculate both
+$$\varphi^{*}(d\omega) \text{ and } d \varphi^{*}(\omega). $$
+\item Do you get the same thing?  (If not, do it again..)
+\end{enumerate}
+
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+\noindent\rule{\linewidth}{0.4pt}
+For the last few problems, we will play with the following version of the generalized Stokes theorem we talked about in class.  Unfortunately, I haven't had the time to explain the words in \textcolor{red}{red}, so you will have to read the corresponding sections in Tu's book if you want to get a thorough understanding.  \textbf{But for the remaining problems below, I will guide you so you don't have to do this now.}
+\begin{theorem}[Generalized Stokes theorem]
+Let $m \ge 1$ and let $M$ be a \textcolor{red}{compact} oriented regular smooth $m$-dimensional manifold \textcolor{red}{with boundary}.  Let $O$ be an open set in $\mathbb{R}^{n}$ and assume $M \subseteq O$.  Given any $\omega \in \Omega^{m-1}(O)$, one has
+$$\int_{M} d\omega = \int_{\partial M} \omega, $$
+\textcolor{red}{where $\partial M$ is the $(m-1)$-dimensional regular manifold consisting of the boundary of $M$ equipped with the orientation induced by that of $M$.}
+\end{theorem}
+
+
+\begin{problem}
+In this problem, we will calculate
+$$\int_{S^{1}}\omega, $$
+where $\omega$ is the $1$-form from Problem 5 and $S^{1}$ is equipped with its counterclockwise orientation.  In order to do so, we proceed as follows:  we break up 
+$$S^{1} = S^{1}_{-} \cup S^{1}_{+}, $$
+where $S^{1}_{-}$ is the lower-half of the circle and $S^{1}_{+}$ is the upper-half of the circle.  The intersection of $S^{1}_{-}$ and $S^{1}_{+}$ is ``insignificant'' from the point of view of integration, and thus
+$$\int_{S^{1}}\omega = \int_{S^{1}_{-}}\omega + \int_{S^{1}_{+}}\omega.$$
+\begin{enumerate}
+\item Go ahead and calculate the two integrals on the right using our definitions
+$$\int_{S^{1}_{-}}\omega = \int_{\varphi_{N}^{-1}(S^{1}_{-})} \varphi_{N}^{*}(\omega) \text{ and } \int_{S^{1}_{+}}\omega = \int_{\tilde{\varphi}_{S}^{-1}(S^{1}_{+})} \tilde{\varphi}_{S}^{*}(\omega).$$
+\item What is
+$$\int_{S^{1}}\omega $$
+equal to?
+\item Note that $\partial S^{1} = \varnothing$, and an integral over an empty set is understod to be \textbf{zero}.  Using this remark, explain why $\omega$ is \textbf{not exact}.
+\end{enumerate}
+
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+\begin{problem}
+Now consider the upper-half sphere
+$$M = \{(x,y,z) \in \mathbb{R}^{3}: x^{2}+y^{2} + z^{2} = 1 \text{ and } z \ge 0 \}, $$
+equipped with the outward direction and consider the $1$-form
+$$\omega = - y \, dx + (x + z^{2}) \, dy  \in \Omega^{1}(\mathbb{R}^{3})$$
+from Problem 8.
+\begin{enumerate}
+\item Using the local parametrization from Problem 8, calculate
+$$\int_{M} d\omega. $$
+(The boundary of the top half of the sphere is ``insignificant'' from the point of view of integration.)
+\item What is the boundary $\partial M$?  The \textcolor{red}{induced orientation on $\partial M$} is the counterclockwise one viewed from above.
+\item Explain why on $\partial M$, one has
+$$\omega = \frac{-y}{x^{2}+y^{2}} \, dx + \frac{x}{x^{2}+y^{2}}\, dy. $$
+\item Calculate
+$$\int_{\partial M} \omega. $$
+(Hint:  You've done it already...)
+\item Does one have
+$$\int_{M} d\omega = \int_{\partial M} \omega? $$
+\end{enumerate}
+\end{problem}
+\begin{solution}
+
+\end{solution}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document} 
+
